@@ -1,6 +1,6 @@
 # Development Logs — Augma HUD (*Sword Art Online* AR)
 
-## Prototype 1 (`First prototype`)
+## Prototype 1 
 
 ### Milestone 1 — Vision Service Core & Low-Latency Pipeline
 * Initialized `vision_service/` with `uv` (`mediapipe`, `opencv-python`, `numpy`, `pydantic`, `pyyaml`, `pytest`).
@@ -30,7 +30,7 @@
 
 ---
 
-## Prototype 2 (`Prototype 2`)
+## Prototype 2
 
 ### Milestone 4 — SAO Login Menu, GUI Keyboard & Link Start Animation
 * Copied `SAO_Login_Tech-Circle_v1.000.png`, `SAO_Login_UI_Transparent.png`, and `SAOWelcomeTT-Bold.ttf` into `hud_client/assets/`.
