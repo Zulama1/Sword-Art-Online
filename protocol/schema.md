@@ -17,7 +17,7 @@ PACKET_FORMAT = "<4sBBHIQQfffffffffHBBI"
 | 0 | 4 | `char[4]` | `magic` | Fixed ASCII header `b"AUGM"` |
 | 4 | 1 | `uint8` | `version` | Protocol version (`1`) |
 | 5 | 1 | `uint8` | `flags` | State bitmask (see below) |
-| 6 | 2 | `uint16` | `reserved` | Reserved (`0`) |
+| 6 | 2 | `uint16` | `index_angle_u16` | Index finger angle `[-180°, +180°]` mapped to `0..36000` (`0.01°` step) |
 | 8 | 4 | `uint32` | `seq_id` | Monotonic sequence counter (wraps at `2^32`) |
 | 12 | 8 | `uint64` | `capture_ns` | `time.perf_counter_ns()` at camera capture |
 | 20 | 8 | `uint64` | `emit_ns` | `time.perf_counter_ns()` immediately before UDP send |

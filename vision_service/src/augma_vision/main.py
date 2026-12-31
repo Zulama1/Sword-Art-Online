@@ -131,6 +131,7 @@ def run(config: AppConfig, *, debug: bool = False) -> None:
                 event_code=int(gesture.event),
                 handedness=result.handedness,
                 infer_latency_us=result.infer_latency_us,
+                index_angle_rad=features.index_angle_rad if features is not None else -1.5708,
             )
 
             profiler.record(

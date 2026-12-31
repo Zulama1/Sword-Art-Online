@@ -9,6 +9,7 @@ from typing import Sequence
 # Canonical MediaPipe Hand landmark indices
 WRIST = 0
 THUMB_TIP = 4
+INDEX_MCP = 5
 INDEX_PIP = 6
 INDEX_TIP = 8
 MIDDLE_MCP = 9
@@ -33,6 +34,7 @@ class HandFeatures:
     two_finger_pose: bool = False
     two_finger_x: float = 0.0
     two_finger_y: float = 0.0
+    index_angle_rad: float = -math.pi * 0.5
 
 
 def _dist2d(a: Sequence[float], b: Sequence[float]) -> float:
@@ -84,6 +86,11 @@ def extract_features(
     two_finger_pose = False
     two_finger_x = float(index_tip[0])
     two_finger_y = float(index_tip[1])
+    index_mcp = landmarks[INDEX_MCP]
+    index_angle_rad = math.atan2(
+        float(index_tip[1]) - float(index_mcp[1]),
+        float(index_tip[0]) - float(index_mcp[0]),
+    )
 
     if len(landmarks) > PINKY_TIP:
         index_ext = _is_finger_extended(wrist, landmarks[INDEX_PIP], index_tip)
@@ -111,4 +118,5 @@ def extract_features(
         two_finger_pose=two_finger_pose,
         two_finger_x=two_finger_x,
         two_finger_y=two_finger_y,
+        index_angle_rad=index_angle_rad,
     )

@@ -9,6 +9,8 @@ from .udp_sender import (
     PACKET_VERSION,
     HudPacket,
     UDPSender,
+    decode_angle_rad,
+    encode_angle_u16,
     pack_packet,
     unpack_packet,
 )
@@ -24,6 +26,8 @@ __all__ = [
     "PACKET_VERSION",
     "HudPacket",
     "UDPSender",
+    "decode_angle_rad",
+    "encode_angle_u16",
     "pack_packet",
     "unpack_packet",
 ]

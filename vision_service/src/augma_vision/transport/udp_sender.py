@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 import socket
 import struct
 import time
@@ -48,6 +49,20 @@ class HudPacket:
     infer_latency_us: int
 
 
+def encode_angle_u16(angle_rad: float) -> int:
+    """Encode [-pi, pi] radians into uint16 at 0.01-degree precision (0..36000)."""
+    deg = math.degrees(angle_rad)
+    # Normalize to [-180, 180]
+    deg = ((deg + 180.0) % 360.0) - 180.0
+    return max(0, min(36000, int(round((deg + 180.0) * 100.0))))
+
+
+def decode_angle_rad(encoded_u16: int) -> float:
+    """Decode uint16 encoded angle back to radians in [-pi, pi]."""
+    deg = (encoded_u16 / 100.0) - 180.0
+    return math.radians(deg)
+
+
 def pack_packet(
     *,
     seq_id: int,
@@ -66,13 +81,14 @@ def pack_packet(
     event_code: int,
     handedness: int,
     infer_latency_us: int,
+    index_angle_rad: float = -math.pi * 0.5,
 ) -> bytes:
     """Pack a HudPacket into a 72-byte little-endian binary payload."""
     return _PACKET_STRUCT.pack(
         PACKET_MAGIC,
         PACKET_VERSION,
         flags & 0xFF,
-        0,
+        encode_angle_u16(index_angle_rad),
         seq_id & 0xFFFFFFFF,
         capture_ns,
         emit_ns,
@@ -135,6 +151,7 @@ class UDPSender:
         event_code: int,
         handedness: int,
         infer_latency_us: int,
+        index_angle_rad: float = -math.pi * 0.5,
     ) -> int:
         """Pack into a reusable bytearray and transmit via UDP. Returns emit_ns."""
         self._seq_id = (self._seq_id + 1) & 0xFFFFFFFF
@@ -145,7 +162,7 @@ class UDPSender:
             PACKET_MAGIC,
             PACKET_VERSION,
             flags & 0xFF,
-            0,
+            encode_angle_u16(index_angle_rad),
             self._seq_id,
             capture_ns,
             emit_ns,
