@@ -1,0 +1,206 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="Script" path="res://scripts/controllers/ring_animator.gd" id="1_anim"]
+[ext_resource type="Texture2D" path="res://assets/icons/ringed/Ringed Man_on.png" id="2_man_on"]
+[ext_resource type="Texture2D" path="res://assets/icons/ringed/Ringed Man.png" id="3_man"]
+[ext_resource type="Texture2D" path="res://assets/icons/ringed/Ringed Men.png" id="4_men"]
+[ext_resource type="Texture2D" path="res://assets/icons/ringed/Ringed Message.png" id="5_msg"]
+[ext_resource type="Texture2D" path="res://assets/icons/ringed/Ringed Location.png" id="6_loc"]
+[ext_resource type="Texture2D" path="res://assets/icons/ringed/Ringed Config.png" id="7_cfg"]
+[ext_resource type="Texture2D" path="res://assets/icons/ringed/Ringed Config_on.png" id="8_cfg_on"]
+[ext_resource type="Texture2D" path="res://assets/icons/menu/Equipment.png" id="9_equip"]
+[ext_resource type="Texture2D" path="res://assets/icons/menu/Option.png" id="10_opt"]
+[ext_resource type="Texture2D" path="res://assets/icons/menu/Logout.png" id="11_logout"]
+[ext_resource type="Texture2D" path="res://assets/icons/SAO_Man.png" id="12_sil"]
+
+[sub_resource type="StyleBoxFlat" id="SB_CardTop"]
+bg_color = Color(0.96, 0.97, 0.98, 0.93)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.76, 0.78, 0.81, 0.85)
+shadow_color = Color(0, 0, 0, 0.2)
+shadow_size = 8
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="SB_CardFooter"]
+bg_color = Color(0.83, 0.85, 0.87, 0.93)
+
+[sub_resource type="StyleBoxFlat" id="SB_SubMenu"]
+bg_color = Color(0.97, 0.97, 0.98, 0.92)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.78, 0.8, 0.82, 0.85)
+shadow_color = Color(0, 0, 0, 0.18)
+shadow_size = 6
+shadow_offset = Vector2(0, 2)
+
+[node name="MainRing" type="Control"]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -330.0
+offset_top = -195.0
+offset_right = 330.0
+offset_bottom = 195.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_anim")
+
+[node name="ProfileCard" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 15.0
+offset_right = 235.0
+offset_bottom = 355.0
+theme_override_styles/panel = SubResource("SB_CardTop")
+
+[node name="Header" type="Label" parent="ProfileCard"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 14.0
+offset_right = 219.0
+offset_bottom = 44.0
+theme_override_colors/font_color = Color(0.28, 0.3, 0.32, 1)
+theme_override_font_sizes/font_size = 20
+text = "PLAYER"
+horizontal_alignment = 1
+
+[node name="Divider" type="ColorRect" parent="ProfileCard"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 48.0
+offset_right = 215.0
+offset_bottom = 50.0
+color = Color(0.32, 0.34, 0.36, 0.8)
+
+[node name="Silhouette" type="TextureRect" parent="ProfileCard"]
+layout_mode = 0
+offset_left = 55.0
+offset_top = 66.0
+offset_right = 180.0
+offset_bottom = 240.0
+texture = ExtResource("12_sil")
+expand_mode = 1
+stretch_mode = 5
+modulate = Color(0.35, 0.37, 0.4, 0.85)
+
+[node name="Footer" type="Panel" parent="ProfileCard"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 255.0
+offset_right = 235.0
+offset_bottom = 340.0
+theme_override_styles/panel = SubResource("SB_CardFooter")
+
+[node name="Hint" type="Label" parent="ProfileCard/Footer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 14.0
+offset_top = 10.0
+offset_right = -14.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.28, 0.3, 0.32, 1)
+theme_override_font_sizes/font_size = 14
+text = "Swipe Down to toggle menu.
+Pinch to select item."
+autowrap_mode = 2
+
+[node name="RingColumn" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 262.0
+offset_top = 8.0
+offset_right = 330.0
+offset_bottom = 382.0
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="ProfileBtn" type="TextureButton" parent="RingColumn"]
+custom_minimum_size = Vector2(62, 62)
+layout_mode = 2
+texture_normal = ExtResource("2_man_on")
+texture_hover = ExtResource("2_man_on")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="PartyIcon" type="TextureRect" parent="RingColumn"]
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
+texture = ExtResource("4_men")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MessageIcon" type="TextureRect" parent="RingColumn"]
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
+texture = ExtResource("5_msg")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LocationIcon" type="TextureRect" parent="RingColumn"]
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
+texture = ExtResource("6_loc")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ConfigBtn" type="TextureButton" parent="RingColumn"]
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
+texture_normal = ExtResource("7_cfg")
+texture_hover = ExtResource("8_cfg_on")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="SubMenu" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 356.0
+offset_top = 98.0
+offset_right = 635.0
+offset_bottom = 290.0
+theme_override_styles/panel = SubResource("SB_SubMenu")
+
+[node name="VBox" type="VBoxContainer" parent="SubMenu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = 6.0
+offset_right = 0.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="EquipButton" type="Button" parent="SubMenu/VBox"]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+text = "  Equipment"
+icon = ExtResource("9_equip")
+expand_icon = true
+
+[node name="SettingsButton" type="Button" parent="SubMenu/VBox"]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+text = "  Settings"
+icon = ExtResource("10_opt")
+expand_icon = true
+
+[node name="LogoutButton" type="Button" parent="SubMenu/VBox"]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+text = "  Log Out"
+icon = ExtResource("11_logout")
+expand_icon = true

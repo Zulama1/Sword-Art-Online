@@ -1,0 +1,129 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/controllers/ring_animator.gd" id="1_anim"]
+[ext_resource type="Texture2D" path="res://assets/icons/skills/One-Handed Straight Sword.png" id="2_icon"]
+
+[sub_resource type="StyleBoxFlat" id="SB_CardTop"]
+bg_color = Color(0.96, 0.97, 0.98, 0.94)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.75, 0.77, 0.8, 0.85)
+shadow_color = Color(0, 0, 0, 0.22)
+shadow_size = 8
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="SB_CardFooter"]
+bg_color = Color(0.83, 0.85, 0.87, 0.94)
+
+[node name="EquipmentPanel" type="Control"]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -210.0
+offset_top = -185.0
+offset_right = 210.0
+offset_bottom = 185.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_anim")
+
+[node name="CardTop" type="Panel" parent="."]
+layout_mode = 0
+offset_right = 420.0
+offset_bottom = 195.0
+theme_override_styles/panel = SubResource("SB_CardTop")
+
+[node name="VBox" type="VBoxContainer" parent="CardTop"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 16.0
+offset_right = -20.0
+offset_bottom = -14.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Title" type="Label" parent="CardTop/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5, 0.52, 0.55, 1)
+theme_override_font_sizes/font_size = 16
+text = "EQUIPMENT"
+horizontal_alignment = 1
+
+[node name="ItemIcon" type="TextureRect" parent="CardTop/VBox"]
+custom_minimum_size = Vector2(72, 72)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("2_icon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ItemLabel" type="Label" parent="CardTop/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.28, 0.3, 0.32, 1)
+theme_override_font_sizes/font_size = 26
+text = "Elucidator"
+horizontal_alignment = 1
+
+[node name="AmberBar" type="ColorRect" parent="CardTop"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 191.0
+offset_right = 420.0
+offset_bottom = 195.0
+color = Color(0.93, 0.65, 0, 1)
+
+[node name="CardFooter" type="Panel" parent="."]
+layout_mode = 0
+offset_top = 195.0
+offset_right = 420.0
+offset_bottom = 370.0
+theme_override_styles/panel = SubResource("SB_CardFooter")
+
+[node name="DescLabel" type="Label" parent="CardFooter"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 14.0
+offset_right = 400.0
+offset_bottom = 60.0
+theme_override_colors/font_color = Color(0.28, 0.3, 0.32, 1)
+theme_override_font_sizes/font_size = 14
+text = "One-Handed Straight Sword — balanced attack speed & guard."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="NavRow" type="HBoxContainer" parent="CardFooter"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 66.0
+offset_right = 400.0
+offset_bottom = 110.0
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="PrevButton" type="Button" parent="CardFooter/NavRow"]
+custom_minimum_size = Vector2(140, 42)
+layout_mode = 2
+text = "< PREV"
+
+[node name="NextButton" type="Button" parent="CardFooter/NavRow"]
+custom_minimum_size = Vector2(140, 42)
+layout_mode = 2
+text = "NEXT >"
+
+[node name="BackButton" type="Button" parent="CardFooter"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 120.0
+offset_right = 400.0
+offset_bottom = 160.0
+text = "BACK"

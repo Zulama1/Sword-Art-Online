@@ -1,0 +1,93 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/controllers/ring_animator.gd" id="1_anim"]
+
+[sub_resource type="StyleBoxFlat" id="SB_Card"]
+bg_color = Color(0.96, 0.97, 0.98, 0.94)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.75, 0.77, 0.8, 0.85)
+shadow_color = Color(0, 0, 0, 0.22)
+shadow_size = 8
+shadow_offset = Vector2(0, 3)
+
+[node name="SettingsPanel" type="Control"]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -210.0
+offset_top = -150.0
+offset_right = 210.0
+offset_bottom = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_anim")
+
+[node name="Card" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("SB_Card")
+
+[node name="AmberBar" type="ColorRect" parent="Card"]
+layout_mode = 0
+offset_right = 420.0
+offset_bottom = 4.0
+color = Color(0.93, 0.65, 0, 1)
+
+[node name="VBox" type="VBoxContainer" parent="Card"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 26.0
+offset_top = 24.0
+offset_right = -26.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="Title" type="Label" parent="Card/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.28, 0.3, 0.32, 1)
+theme_override_font_sizes/font_size = 22
+text = "SETTINGS"
+horizontal_alignment = 1
+
+[node name="SmoothLabel" type="Label" parent="Card/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.28, 0.3, 0.32, 1)
+text = "Cursor Smoothing"
+
+[node name="SmoothSlider" type="HSlider" parent="Card/VBox"]
+layout_mode = 2
+min_value = 5.0
+max_value = 50.0
+value = 28.0
+
+[node name="PinchLabel" type="Label" parent="Card/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.28, 0.3, 0.32, 1)
+text = "Pinch Sensitivity"
+
+[node name="PinchSlider" type="HSlider" parent="Card/VBox"]
+layout_mode = 2
+min_value = 0.15
+max_value = 0.4
+step = 0.01
+value = 0.32
+
+[node name="BackButton" type="Button" parent="Card/VBox"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+text = "BACK"

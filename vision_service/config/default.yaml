@@ -1,0 +1,47 @@
+camera:
+  index: 0
+  width: 640
+  height: 480
+  fps: 60
+  use_dshow: false
+  use_mjpg: true
+  buffer_size: 1
+  mirror_x: true
+  # Measured best: MSMF + auto_exposure=0.75 -> luma=122.7 (bright & clear) at ~29.4 FPS.
+  auto_exposure: 0.75
+  exposure: null
+
+tracking:
+  model_path: "models/hand_landmarker.task"
+  num_hands: 1
+  min_hand_detection_confidence: 0.5
+  min_hand_presence_confidence: 0.5
+  min_tracking_confidence: 0.5
+
+filter:
+  min_cutoff: 1.4
+  beta: 0.08
+  d_cutoff: 1.0
+
+gestures:
+  pinch_engage_ratio: 0.32
+  pinch_release_ratio: 0.45
+  pinch_hold_ms: 350.0
+  logout_dwell_ms: 1500.0
+  swipe_down_velocity: 1.6
+  swipe_up_velocity: 1.5
+  swipe_horizontal_velocity: 1.5
+  swipe_dominance_ratio: 1.25
+  swipe_cooldown_ms: 350.0
+  pinch_cooldown_ms: 120.0
+  velocity_window_samples: 5
+  min_palm_size: 0.04
+  two_finger_gap_ratio: 0.45
+
+transport:
+  host: "127.0.0.1"
+  port: 9000
+
+telemetry:
+  log_interval_s: 2.0
+  window_size: 120

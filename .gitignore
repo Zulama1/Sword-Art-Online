@@ -1,0 +1,14 @@
+# Raw reference pack (huge, includes ALO/GGO files)
+/assets/
+
+# Python / uv
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Downloaded MediaPipe model (fetch via README command)
+vision_service/models/*.task
+
+# Godot generated cache
+hud_client/.godot/

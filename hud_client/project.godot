@@ -1,0 +1,23 @@
+; Engine configuration file.
+; Augma HUD Client (Godot 4.3+)
+
+config_version=5
+
+[application]
+
+config/name="Augma HUD"
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.3", "Forward Plus")
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/size/borderless=false
+window/size/transparent=true
+window/per_pixel_transparency/allowed=true
+
+[rendering]
+
+environment/defaults/default_clear_color=Color(0.02, 0.04, 0.08, 0.0)
+viewport/transparent_background=true

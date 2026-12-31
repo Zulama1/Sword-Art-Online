@@ -1,0 +1,44 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/controllers/main_hud.gd" id="1_main"]
+[ext_resource type="Script" path="res://scripts/network/udp_receiver.gd" id="2_udp"]
+[ext_resource type="Script" path="res://scripts/state/menu_fsm.gd" id="3_fsm"]
+[ext_resource type="PackedScene" path="res://scenes/cursor/hand_cursor.tscn" id="4_cursor"]
+[ext_resource type="PackedScene" path="res://scenes/menus/main_ring.tscn" id="5_ring"]
+[ext_resource type="PackedScene" path="res://scenes/menus/equipment_panel.tscn" id="6_equip"]
+[ext_resource type="PackedScene" path="res://scenes/menus/settings_panel.tscn" id="7_settings"]
+[ext_resource type="PackedScene" path="res://scenes/menus/logout_modal.tscn" id="8_logout"]
+
+[node name="AugmaHUD" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_main")
+
+[node name="UDPReceiver" type="Node" parent="."]
+script = ExtResource("2_udp")
+
+[node name="MenuFSM" type="Node" parent="."]
+script = ExtResource("3_fsm")
+
+[node name="StatusLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 14.0
+offset_right = 620.0
+offset_bottom = 42.0
+theme_override_font_sizes/font_size = 16
+text = "AUGMA HUD | CLOSED | Waiting for UDP :9000"
+
+[node name="MainRing" parent="." instance=ExtResource("5_ring")]
+
+[node name="EquipmentPanel" parent="." instance=ExtResource("6_equip")]
+
+[node name="SettingsPanel" parent="." instance=ExtResource("7_settings")]
+
+[node name="LogoutModal" parent="." instance=ExtResource("8_logout")]
+
+[node name="HandCursor" parent="." instance=ExtResource("4_cursor")]

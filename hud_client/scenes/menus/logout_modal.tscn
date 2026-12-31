@@ -1,0 +1,137 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/controllers/ring_animator.gd" id="1_anim"]
+[ext_resource type="Shader" path="res://shaders/radial_progress.gdshader" id="2_radial"]
+[ext_resource type="Texture2D" path="res://assets/icons/buttons/Yes.png" id="3_yes"]
+[ext_resource type="Texture2D" path="res://assets/icons/buttons/Yes_on.png" id="4_yes_on"]
+[ext_resource type="Texture2D" path="res://assets/icons/buttons/No.png" id="5_no"]
+[ext_resource type="Texture2D" path="res://assets/icons/buttons/No_on.png" id="6_no_on"]
+
+[sub_resource type="StyleBoxFlat" id="SB_Header"]
+bg_color = Color(0.91, 0.92, 0.93, 0.97)
+shadow_color = Color(0, 0, 0, 0.18)
+shadow_size = 8
+shadow_offset = Vector2(0, 2)
+
+[sub_resource type="StyleBoxFlat" id="SB_Body"]
+bg_color = Color(0.81, 0.82, 0.84, 0.97)
+
+[sub_resource type="StyleBoxFlat" id="SB_Footer"]
+bg_color = Color(0.98, 0.98, 0.99, 0.97)
+shadow_color = Color(0, 0, 0, 0.18)
+shadow_size = 8
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dwell"]
+shader = ExtResource("2_radial")
+shader_parameter/progress = 0.0
+shader_parameter/inner_radius = 0.36
+shader_parameter/outer_radius = 0.46
+shader_parameter/fill_color = Color(0.93, 0.65, 0, 0.96)
+shader_parameter/track_color = Color(0.4, 0.42, 0.45, 0.25)
+
+[node name="LogoutModal" type="Control"]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -220.0
+offset_top = -175.0
+offset_right = 220.0
+offset_bottom = 175.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_anim")
+
+[node name="Header" type="Panel" parent="."]
+layout_mode = 0
+offset_right = 440.0
+offset_bottom = 74.0
+theme_override_styles/panel = SubResource("SB_Header")
+
+[node name="Title" type="Label" parent="Header"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.28, 0.3, 0.32, 1)
+theme_override_font_sizes/font_size = 26
+text = "Alert"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Body" type="Panel" parent="."]
+layout_mode = 0
+offset_top = 74.0
+offset_right = 440.0
+offset_bottom = 228.0
+theme_override_styles/panel = SubResource("SB_Body")
+
+[node name="DwellRing" type="ColorRect" parent="Body"]
+material = SubResource("ShaderMaterial_dwell")
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -64.0
+offset_top = -64.0
+offset_right = 64.0
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Message" type="Label" parent="Body"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.28, 0.3, 0.32, 1)
+theme_override_font_sizes/font_size = 18
+text = "Log Out of Augma HUD?
+Hold pinch or press O."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Footer" type="Panel" parent="."]
+layout_mode = 0
+offset_top = 228.0
+offset_right = 440.0
+offset_bottom = 350.0
+theme_override_styles/panel = SubResource("SB_Footer")
+
+[node name="Buttons" type="HBoxContainer" parent="Footer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 110
+alignment = 1
+
+[node name="YesButton" type="TextureButton" parent="Footer/Buttons"]
+custom_minimum_size = Vector2(76, 76)
+layout_mode = 2
+size_flags_vertical = 4
+texture_normal = ExtResource("3_yes")
+texture_hover = ExtResource("4_yes_on")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="NoButton" type="TextureButton" parent="Footer/Buttons"]
+custom_minimum_size = Vector2(76, 76)
+layout_mode = 2
+size_flags_vertical = 4
+texture_normal = ExtResource("5_no")
+texture_hover = ExtResource("6_no_on")
+ignore_texture_size = true
+stretch_mode = 5
